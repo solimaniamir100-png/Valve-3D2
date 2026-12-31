@@ -26,12 +26,20 @@ jobs:
 
       - name: Extract Android project
         run: unzip -q Valve3DAndroid-ready-for-cloud-build.zip
-      - name: Fix Java compatibility
+
+      - name: Set Java target to 17
         run: |
-          sed -i 's/VERSION_1_8/VERSION_17/g' Valve3DAndroid/app/build.gradle.kts
-          sed -i 's/VERSION_1_8/VERSION_17/g' Valve3DAndroid/build.gradle.kts
+          cat > jvm.gradle <<'EOF'
+          allprojects {
+              tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                  sourceCompatibility = "17"
+                  targetCompatibility = "17"
+              }
+          }
+          EOF
+
       - name: Build debug APK
-        run: gradle -p Valve3DAndroid --no-daemon assembleDebug
+        run: gradle -I jvm.gradle -p Valve3DAndroid --no-daemon assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
