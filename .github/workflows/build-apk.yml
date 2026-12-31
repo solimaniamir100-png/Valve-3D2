@@ -30,7 +30,6 @@ jobs:
         run: |
           sed -i 's/VERSION_1_8/VERSION_17/g' Valve3DAndroid/app/build.gradle.kts
           sed -i 's/VERSION_1_8/VERSION_17/g' Valve3DAndroid/build.gradle.kts
-          grep -n 'VERSION_' Valve3DAndroid/app/build.gradle.kts
       - name: Build debug APK
         run: gradle -p Valve3DAndroid --no-daemon assembleDebug
 
